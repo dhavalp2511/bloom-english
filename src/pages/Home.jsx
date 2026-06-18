@@ -5,6 +5,7 @@ import { useApp } from '../state/AppContext'
 import { getWordCards, getQuote } from '../api/content'
 import SpeakButton from '../components/SpeakButton'
 import GujaratiText from '../components/GujaratiText'
+import InstallButton from '../components/InstallButton'
 
 const MODES = [
   { to: '/words', icon: '🌱', title: 'Words', desc: 'Discover fresh words every visit', accent: 'bg-bloom-coral' },
@@ -78,6 +79,7 @@ export default function Home() {
       </motion.div>
 
       <NameCard />
+      <InstallButton />
 
       <div className="grid sm:grid-cols-2 gap-4">
         {/* Word of the day */}

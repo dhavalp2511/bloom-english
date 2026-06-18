@@ -29,6 +29,15 @@ Every API has a built-in local fallback, so the app never breaks even offline.
 
 > 🎤 **Speaking feedback** uses the browser's Speech Recognition — works best in **Google Chrome** (desktop or Android). Other features work everywhere.
 
+## 📲 Install on a phone (PWA)
+
+Bloom is an installable Progressive Web App — no app store needed.
+
+- **Android / Chrome / Edge:** open the site, then tap the **Install** button on the home screen (or browser menu → *Install app*). It launches fullscreen like a native app.
+- **iPhone / Safari:** tap **Share ⬆️ → Add to Home Screen → Add**, then open Bloom 🌸 from the home screen.
+
+Once installed it works offline for content she's already practiced (the service worker caches the app shell, fonts, and recent API responses).
+
 ## 🚀 Run locally
 
 ```bash
