@@ -4,6 +4,14 @@
 
 :root {
   color-scheme: light;
+  /* Hand-set fluid type scale (mobile -> desktop). */
+  --step-hero: clamp(2.1rem, 7vw, 3.6rem);
+  --step-h1: clamp(1.6rem, 5vw, 2.4rem);
+  --step-h2: clamp(1.3rem, 4vw, 1.9rem);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
@@ -14,45 +22,94 @@ body,
 
 body {
   margin: 0;
-  font-family: 'Nunito', sans-serif;
-  color: #3a2a40;
-  background: linear-gradient(135deg, #fff0f6 0%, #fef6ee 40%, #eef6ff 100%);
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #3e2d4b;
+  /* Warm paper with a faint sunrise wash + a soft botanical speckle. */
+  background-color: #fff8f2;
+  background-image: radial-gradient(at 0% 0%, rgba(255, 111, 94, 0.14), transparent 45%),
+    radial-gradient(at 100% 0%, rgba(123, 107, 234, 0.12), transparent 40%),
+    radial-gradient(at 50% 100%, rgba(54, 169, 119, 0.12), transparent 45%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Display headings get the serif personality + tighter optical setting. */
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
 }
 
 @layer components {
+  /* Garden-bed card: warm paper, soft rounded, gentle lift. */
   .card {
-    @apply rounded-3xl bg-white/85 backdrop-blur p-6 shadow-soft border border-white;
+    @apply rounded-[1.75rem] bg-white/80 backdrop-blur-sm p-5 sm:p-6 shadow-bed border border-white/90;
   }
+
+  /* Sticker buttons: chunky, tactile, press down on tap. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display font-bold text-white transition-transform active:translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 min-h-[2.9rem] font-display font-bold text-white text-[1.02rem] leading-none transition-transform duration-100 active:translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed select-none;
   }
   .btn-pink {
-    @apply btn bg-bloom-rose shadow-[0_5px_0_0_#d9437f] hover:brightness-105;
+    @apply btn bg-bloom-coral shadow-[0_5px_0_0_#d9533f] hover:brightness-[1.04];
   }
   .btn-mint {
-    @apply btn bg-bloom-mint shadow-[0_5px_0_0_#46b483] hover:brightness-105;
+    @apply btn bg-bloom-leaf shadow-[0_5px_0_0_#25855c] hover:brightness-[1.04];
   }
   .btn-sky {
-    @apply btn bg-bloom-sky shadow-[0_5px_0_0_#3d97d6] hover:brightness-105;
+    @apply btn bg-bloom-sky shadow-[0_5px_0_0_#2d83ad] hover:brightness-[1.04];
   }
   .btn-lav {
-    @apply btn bg-bloom-lav shadow-[0_5px_0_0_#8159d6] hover:brightness-105;
+    @apply btn bg-bloom-iris shadow-[0_5px_0_0_#5d4ad1] hover:brightness-[1.04];
+  }
+  .btn-honey {
+    @apply btn bg-bloom-honey shadow-[0_5px_0_0_#d6911f] text-bloom-ink hover:brightness-[1.04];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 font-display font-bold text-bloom-ink bg-white/70 border border-bloom-pink/30 hover:bg-white transition;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 min-h-[2.6rem] font-display font-bold text-bloom-ink bg-white/70 border border-bloom-coral/25 hover:bg-white active:translate-y-0.5 transition;
   }
   .chip {
     @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold;
   }
+
+  .h-hero {
+    font-size: var(--step-hero);
+    line-height: 1.02;
+  }
+  .h1 {
+    font-size: var(--step-h1);
+    line-height: 1.1;
+  }
+  .h2 {
+    font-size: var(--step-h2);
+    line-height: 1.15;
+  }
 }
 
-/* Pretty scrollbar */
+/* Visible keyboard focus everywhere. */
+:where(button, a, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #7b6bea;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #ffb6d4;
+  background: #ffc3b8;
   border-radius: 999px;
 }

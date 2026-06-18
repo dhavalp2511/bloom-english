@@ -7,11 +7,11 @@ import SpeakButton from '../components/SpeakButton'
 import GujaratiText from '../components/GujaratiText'
 
 const MODES = [
-  { to: '/words', icon: '📚', title: 'Words', desc: 'Discover fresh words every visit', cls: 'btn-pink' },
-  { to: '/speak', icon: '🗣️', title: 'Speak & Listen', desc: 'Say it out loud, get instant feedback', cls: 'btn-mint' },
-  { to: '/read', icon: '📖', title: 'Read', desc: 'New passages with tap-to-translate', cls: 'btn-sky' },
-  { to: '/write', icon: '✍️', title: 'Write', desc: 'Build sentences with todayʼs words', cls: 'btn-lav' },
-  { to: '/play', icon: '🎮', title: 'Play', desc: 'Quizzes & games to make it stick', cls: 'btn-pink' },
+  { to: '/words', icon: '🌱', title: 'Words', desc: 'Discover fresh words every visit', accent: 'bg-bloom-coral' },
+  { to: '/speak', icon: '🗣️', title: 'Speak & Listen', desc: 'Say it out loud, get instant feedback', accent: 'bg-bloom-leaf' },
+  { to: '/read', icon: '📖', title: 'Read', desc: 'New passages with tap-to-translate', accent: 'bg-bloom-sky' },
+  { to: '/write', icon: '✍️', title: 'Write', desc: 'Build sentences with todayʼs words', accent: 'bg-bloom-iris' },
+  { to: '/play', icon: '🎲', title: 'Play', desc: 'Quizzes & games to make it stick', accent: 'bg-bloom-honey' },
 ]
 
 function NameCard() {
@@ -24,7 +24,7 @@ function NameCard() {
       <h2 className="font-display font-extrabold text-xl">What should we call you?</h2>
       <p className="text-bloom-ink/60 mb-3">We’ll cheer you on by name.</p>
       <form
-        className="flex gap-2 justify-center"
+        className="flex flex-col sm:flex-row gap-2 sm:justify-center"
         onSubmit={(e) => {
           e.preventDefault()
           if (value.trim()) setName(value.trim())
@@ -34,9 +34,9 @@ function NameCard() {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Your name"
-          className="rounded-2xl border-2 border-bloom-pink/40 px-4 py-2 focus:outline-none focus:border-bloom-rose"
+          className="w-full sm:w-auto rounded-2xl border-2 border-bloom-coral/40 px-4 py-3 focus:outline-none focus:border-bloom-coral"
         />
-        <button className="btn-pink" type="submit">Let’s go! 🌸</button>
+        <button className="btn-pink shrink-0" type="submit">Let’s go! 🌸</button>
       </form>
     </div>
   )
@@ -61,17 +61,19 @@ export default function Home() {
 
   return (
     <div className="space-y-6">
-      {/* Hero */}
+      {/* Hero — the thesis: grow a little English today */}
       <motion.div
-        className="text-center pt-2"
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
+        className="pt-1"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
       >
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl">
-          {greeting}{name ? `, ${name}` : ''}! <span className="animate-float inline-block">🌸</span>
+        <p className="font-display italic text-bloom-coral text-lg">{greeting}{name ? `, ${name}` : ''} 🌸</p>
+        <h1 className="font-display font-black h-hero text-bloom-ink mt-1">
+          Let’s grow a little<br />
+          <span className="text-bloom-leaf">English</span> today.
         </h1>
-        <p className="text-bloom-ink/60 mt-1">
-          Let’s learn a little English today — fresh and fun, every single visit.
+        <p className="text-bloom-ink/60 mt-2 text-lg max-w-md">
+          Something fresh every single visit — new words, new voices, new things to read and say.
         </p>
       </motion.div>
 
@@ -114,16 +116,20 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Mode grid */}
+      {/* Mode grid — each skill is a garden bed */}
       <div>
-        <h3 className="font-display font-extrabold text-xl mb-3">Choose your adventure</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h3 className="font-display font-extrabold h2 mb-3">Tend your garden</h3>
+        <div className="grid sm:grid-cols-2 gap-4">
           {MODES.map((m, i) => (
             <motion.div key={m.to} whileHover={{ y: -4 }} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
-              <Link to={m.to} className="card block h-full hover:shadow-pop transition">
-                <div className="text-4xl mb-2">{m.icon}</div>
-                <h4 className="font-display font-extrabold text-lg">{m.title}</h4>
-                <p className="text-bloom-ink/60 text-sm">{m.desc}</p>
+              <Link to={m.to} className="card relative flex items-center gap-4 h-full overflow-hidden hover:shadow-soft transition">
+                <span className={`absolute left-0 top-0 h-full w-1.5 ${m.accent}`} aria-hidden />
+                <div className="text-4xl shrink-0">{m.icon}</div>
+                <div>
+                  <h4 className="font-display font-extrabold text-lg leading-tight">{m.title}</h4>
+                  <p className="text-bloom-ink/60 text-sm">{m.desc}</p>
+                </div>
+                <span className="ml-auto text-bloom-ink/30 text-xl">→</span>
               </Link>
             </motion.div>
           ))}

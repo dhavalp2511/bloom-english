@@ -72,19 +72,15 @@ export function AppProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Re-evaluate badges whenever the relevant numbers change.
+  // Re-evaluate badges whenever the relevant numbers change. Kept out of the
+  // state updater so it stays pure (updaters can run twice under StrictMode).
   useEffect(() => {
-    setState((s) => {
-      const earned = BADGES.filter((b) => b.test(s)).map((b) => b.id)
-      const fresh = earned.filter((id) => !s.badges.includes(id))
-      if (fresh.length) {
-        const badge = BADGES.find((b) => b.id === fresh[0])
-        setJustEarned(badge)
-        return { ...s, badges: [...s.badges, ...fresh] }
-      }
-      return s
-    })
-  }, [state.xp, state.streak, state.stats])
+    const fresh = BADGES.filter((b) => b.test(state) && !state.badges.includes(b.id))
+    if (fresh.length) {
+      setState((s) => ({ ...s, badges: [...s.badges, ...fresh.map((b) => b.id)] }))
+      setJustEarned(fresh[0])
+    }
+  }, [state.xp, state.streak, state.stats, state.badges])
 
   const api = useMemo(
     () => ({

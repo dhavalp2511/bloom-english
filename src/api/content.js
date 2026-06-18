@@ -97,21 +97,22 @@ export async function getDefinition(word) {
 }
 
 // Fetch n words AND their definitions, keeping only ones with real definitions.
+// Definitions are fetched in parallel so the page loads in ~one round-trip.
 export async function getWordCards(n = 5) {
   const raw = await getRandomWords(n + 6)
-  const cards = []
-  for (const w of raw) {
-    if (cards.length >= n) break
-    const def = await getDefinition(w)
-    if (def.found) cards.push(def)
+  const cards = (await Promise.all(raw.map(getDefinition)))
+    .filter((d) => d.found)
+    .slice(0, n)
+
+  // Top up from the local bank (in parallel too) if the APIs were stingy.
+  if (cards.length < n) {
+    const have = new Set(cards.map((c) => c.word))
+    const extras = shuffle(LOCAL_WORDS)
+      .filter((w) => !have.has(w))
+      .slice(0, n - cards.length)
+    cards.push(...(await Promise.all(extras.map(getDefinition))))
   }
-  // Top up from local bank if APIs were stingy.
-  while (cards.length < n) {
-    const extra = shuffle(LOCAL_WORDS).find((w) => !cards.some((c) => c.word === w))
-    if (!extra) break
-    cards.push(await getDefinition(extra))
-  }
-  return cards
+  return cards.slice(0, n)
 }
 
 // --- Reading passages / quotes ---------------------------------------------

@@ -77,7 +77,10 @@ export function useListen() {
     setListening(false)
   }, [])
 
-  return { start, stop, listening, transcript, supported, reset: () => setTranscript('') }
+  // Stable identity so callers can safely list it in dependency arrays.
+  const reset = useCallback(() => setTranscript(''), [])
+
+  return { start, stop, listening, transcript, supported, reset }
 }
 
 // Simple word-similarity score (0..100) for friendly pronunciation feedback.

@@ -4,13 +4,48 @@ import { useApp } from '../state/AppContext'
 import BadgePopup from './BadgePopup'
 
 const NAV = [
-  { to: '/', label: 'Home', icon: '🏠', end: true },
-  { to: '/words', label: 'Words', icon: '📚' },
+  { to: '/', label: 'Home', icon: '🏡', end: true },
+  { to: '/words', label: 'Words', icon: '🌱' },
   { to: '/speak', label: 'Speak', icon: '🗣️' },
   { to: '/read', label: 'Read', icon: '📖' },
   { to: '/write', label: 'Write', icon: '✍️' },
-  { to: '/play', label: 'Play', icon: '🎮' },
+  { to: '/play', label: 'Play', icon: '🎲' },
 ]
+
+// Signature element: progress is a growing vine. The fill is the vine, a
+// blooming flower sits at the growing tip, and a leaf sprouts per level.
+function Vine({ pct, level }) {
+  const leaves = Math.min(level - 1, 6)
+  return (
+    <div className="relative h-3 rounded-full bg-bloom-leaf/15 overflow-visible">
+      <motion.div
+        className="h-full rounded-full bg-gradient-to-r from-bloom-leaf via-bloom-leaf to-bloom-honey"
+        initial={{ width: 0 }}
+        animate={{ width: `${Math.max(pct, 4)}%` }}
+        transition={{ type: 'spring', stiffness: 70, damping: 18 }}
+      />
+      <motion.span
+        className="absolute -top-2 text-base"
+        initial={{ left: 0 }}
+        animate={{ left: `calc(${Math.max(pct, 4)}% - 8px)` }}
+        transition={{ type: 'spring', stiffness: 70, damping: 18 }}
+        aria-hidden
+      >
+        🌸
+      </motion.span>
+      {Array.from({ length: leaves }).map((_, i) => (
+        <span
+          key={i}
+          className="absolute -bottom-1 text-[10px] opacity-70"
+          style={{ left: `${((i + 1) / 8) * 100}%` }}
+          aria-hidden
+        >
+          🍃
+        </span>
+      ))}
+    </div>
+  )
+}
 
 export default function Layout() {
   const { levelInfo, xp, streak, showGujarati, toggleGujarati, name } = useApp()
@@ -21,81 +56,87 @@ export default function Layout() {
       <BadgePopup />
 
       {/* Header */}
-      <header className="sticky top-0 z-30 backdrop-blur bg-white/60 border-b border-white/70">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
-          <NavLink to="/" className="flex items-center gap-2 font-display font-extrabold text-xl">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-bloom-cream/70 border-b border-white/60">
+        <div className="max-w-3xl mx-auto px-4 pt-3 flex items-center gap-3">
+          <NavLink
+            to="/"
+            className="flex items-center gap-1.5 font-display font-extrabold text-2xl tracking-tight"
+          >
             <span className="text-2xl animate-float">🌸</span>
-            <span className="bg-gradient-to-r from-bloom-rose to-bloom-lav bg-clip-text text-transparent">
+            <span className="text-bloom-ink">
               Bloom
             </span>
           </NavLink>
 
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <div className="chip bg-bloom-peach/30 text-bloom-ink" title="Day streak">
+          <div className="ml-auto flex items-center gap-2">
+            <span className="chip bg-bloom-honey/20 text-bloom-ink" title={`${streak}-day streak`}>
               🔥 <b>{streak}</b>
-            </div>
-            <div className="chip bg-bloom-sky/25 text-bloom-ink" title="Level">
-              ⭐ Lv <b>{levelInfo.level}</b>
-            </div>
+            </span>
+            <span className="chip bg-bloom-leaf/15 text-bloom-ink" title="Level">
+              Lv <b>{levelInfo.level}</b>
+            </span>
             <button
               onClick={toggleGujarati}
-              className={`chip border ${
+              aria-pressed={showGujarati}
+              className={`chip border transition ${
                 showGujarati
-                  ? 'bg-bloom-lav/20 border-bloom-lav/50 text-bloom-lav'
-                  : 'bg-white/60 border-bloom-pink/20 text-bloom-ink/60'
+                  ? 'bg-bloom-iris/15 border-bloom-iris/40 text-bloom-iris'
+                  : 'bg-white/60 border-bloom-ink/10 text-bloom-ink/50'
               }`}
-              title="Toggle Gujarati translations"
+              title="Show Gujarati translations"
             >
-              <span lang="gu">ગુ</span> {showGujarati ? 'on' : 'off'}
+              <span lang="gu" className="text-base leading-none">ગુ</span>
             </button>
           </div>
         </div>
 
-        {/* XP bar */}
-        <div className="max-w-5xl mx-auto px-4 pb-2">
-          <div className="h-2 rounded-full bg-white/70 overflow-hidden">
-            <motion.div
-              className="h-full bg-gradient-to-r from-bloom-rose via-bloom-peach to-bloom-mint"
-              initial={{ width: 0 }}
-              animate={{ width: `${levelInfo.pct}%` }}
-              transition={{ type: 'spring', stiffness: 80 }}
-            />
-          </div>
-          <div className="text-[11px] text-bloom-ink/50 mt-1 font-semibold">
+        {/* Growing-vine progress */}
+        <div className="max-w-3xl mx-auto px-4 pt-2.5 pb-3">
+          <Vine pct={levelInfo.pct} level={levelInfo.level} />
+          <div className="text-[11px] text-bloom-ink/50 mt-2 font-bold">
             {xp} XP · {levelInfo.intoLevel}/{levelInfo.levelNeed} to level {levelInfo.level + 1}
-            {name ? ` · Hi, ${name}! 💛` : ''}
+            {name ? ` · welcome back, ${name} 💛` : ''}
           </div>
         </div>
       </header>
 
       {/* Main content */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 py-6 pb-28">
+      <main className="flex-1 w-full max-w-3xl mx-auto px-4 py-6 pb-32">
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.32, ease: 'easeOut' }}
         >
           <Outlet />
         </motion.div>
       </main>
 
-      {/* Bottom nav */}
-      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white/80 backdrop-blur border-t border-white/70">
-        <div className="max-w-5xl mx-auto px-2 py-2 grid grid-cols-6 gap-1">
+      {/* Bottom nav (safe-area aware) */}
+      <nav
+        className="fixed bottom-0 inset-x-0 z-30 bg-bloom-cream/85 backdrop-blur-md border-t border-white/70"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="max-w-3xl mx-auto px-1.5 py-2 grid grid-cols-6 gap-0.5">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-xs font-display font-bold transition ${
-                  isActive ? 'bg-bloom-rose text-white shadow-soft' : 'text-bloom-ink/60 hover:bg-white'
+                `flex flex-col items-center justify-center gap-0.5 py-1.5 min-h-[3rem] rounded-2xl text-[11px] font-display font-bold transition ${
+                  isActive
+                    ? 'bg-bloom-coral text-white shadow-[0_4px_0_0_#d9533f]'
+                    : 'text-bloom-ink/55 hover:bg-white/70'
                 }`
               }
             >
-              <span className="text-lg">{item.icon}</span>
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <span className={`text-xl leading-none ${isActive ? 'animate-sway' : ''}`}>{item.icon}</span>
+                  {item.label}
+                </>
+              )}
             </NavLink>
           ))}
         </div>
