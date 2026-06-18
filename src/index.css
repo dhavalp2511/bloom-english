@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: #3a2a40;
+  background: linear-gradient(135deg, #fff0f6 0%, #fef6ee 40%, #eef6ff 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white/85 backdrop-blur p-6 shadow-soft border border-white;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display font-bold text-white transition-transform active:translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-pink {
+    @apply btn bg-bloom-rose shadow-[0_5px_0_0_#d9437f] hover:brightness-105;
+  }
+  .btn-mint {
+    @apply btn bg-bloom-mint shadow-[0_5px_0_0_#46b483] hover:brightness-105;
+  }
+  .btn-sky {
+    @apply btn bg-bloom-sky shadow-[0_5px_0_0_#3d97d6] hover:brightness-105;
+  }
+  .btn-lav {
+    @apply btn bg-bloom-lav shadow-[0_5px_0_0_#8159d6] hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 font-display font-bold text-bloom-ink bg-white/70 border border-bloom-pink/30 hover:bg-white transition;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold;
+  }
+}
+
+/* Pretty scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffb6d4;
+  border-radius: 999px;
+}
