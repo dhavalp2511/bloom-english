@@ -20,18 +20,18 @@ const PROMPTS = [
 ]
 
 export default function Writing() {
-  const { recordSentence } = useApp()
+  const { recordSentence, difficulty } = useApp()
   const [words, setWords] = useState([])
   const [prompt, setPrompt] = useState(PROMPTS[0])
   const [text, setText] = useState('')
   const [checked, setChecked] = useState(false)
 
   const load = useCallback(() => {
-    getRandomWords(4).then(setWords)
+    getRandomWords(4, difficulty).then(setWords)
     setPrompt(PROMPTS[Math.floor(Math.random() * PROMPTS.length)])
     setText('')
     setChecked(false)
-  }, [])
+  }, [difficulty])
 
   useEffect(() => {
     load()

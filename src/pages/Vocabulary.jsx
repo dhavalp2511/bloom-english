@@ -4,6 +4,7 @@ import { getWordCards } from '../api/content'
 import { useApp } from '../state/AppContext'
 import SpeakButton from '../components/SpeakButton'
 import GujaratiText from '../components/GujaratiText'
+import DifficultyPicker from '../components/DifficultyPicker'
 import { celebrate } from '../lib/celebrate'
 
 function Flashcard({ card, learned, onLearn }) {
@@ -52,18 +53,19 @@ function Flashcard({ card, learned, onLearn }) {
 }
 
 export default function Vocabulary() {
-  const { learnWord, learnedWords } = useApp()
+  const { learnWord, learnedWords, difficulty } = useApp()
   const [cards, setCards] = useState([])
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(() => {
     setLoading(true)
-    getWordCards(5).then((c) => {
+    getWordCards(5, difficulty).then((c) => {
       setCards(c)
       setLoading(false)
     })
-  }, [])
+  }, [difficulty])
 
+  // Re-fetch whenever the difficulty changes (load identity depends on it).
   useEffect(() => {
     load()
   }, [load])
@@ -72,13 +74,15 @@ export default function Vocabulary() {
     <div className="space-y-5">
       <div className="flex items-center gap-3 flex-wrap">
         <div>
-          <h1 className="font-display font-extrabold text-2xl">Word garden 📚</h1>
+          <h1 className="font-display font-extrabold h1">Word garden 🌿</h1>
           <p className="text-bloom-ink/60">Flip each card, hear it, and plant it in your memory.</p>
         </div>
         <button className="btn-pink ml-auto" onClick={load} disabled={loading}>
           {loading ? 'Growing…' : '🌱 New words'}
         </button>
       </div>
+
+      <DifficultyPicker />
 
       {loading ? (
         <div className="grid sm:grid-cols-2 gap-4">

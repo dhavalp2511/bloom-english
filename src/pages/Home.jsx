@@ -43,14 +43,14 @@ function NameCard() {
 }
 
 export default function Home() {
-  const { name, allBadges, badges, stats, levelInfo } = useApp()
+  const { name, allBadges, badges, stats, levelInfo, difficulty } = useApp()
   const [word, setWord] = useState(null)
   const [quote, setQuote] = useState(null)
 
   useEffect(() => {
-    getWordCards(1).then((cards) => setWord(cards[0]))
+    getWordCards(1, difficulty).then((cards) => setWord(cards[0]))
     getQuote().then(setQuote)
-  }, [])
+  }, [difficulty])
 
   const greeting = (() => {
     const h = new Date().getHours()

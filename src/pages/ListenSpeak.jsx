@@ -5,10 +5,11 @@ import { useListen, useSpeak, scoreMatch } from '../hooks/useSpeech'
 import { useApp } from '../state/AppContext'
 import SpeakButton from '../components/SpeakButton'
 import GujaratiText from '../components/GujaratiText'
+import DifficultyPicker from '../components/DifficultyPicker'
 import { celebrate } from '../lib/celebrate'
 
 export default function ListenSpeak() {
-  const { recordSpoken } = useApp()
+  const { recordSpoken, difficulty } = useApp()
   const { speak } = useSpeak()
   const { start, stop, listening, transcript, supported, reset } = useListen()
 
@@ -19,7 +20,7 @@ export default function ListenSpeak() {
 
   const load = useCallback(async () => {
     setLoading(true)
-    const words = await getRandomWords(6)
+    const words = await getRandomWords(6, difficulty)
     const q = await getQuote()
     // Mix single words with one short phrase from the quote for variety.
     const phrase = q.content.split(/[,.]/)[0].trim()
@@ -29,7 +30,7 @@ export default function ListenSpeak() {
     setScore(null)
     reset()
     setLoading(false)
-  }, [reset])
+  }, [reset, difficulty])
 
   useEffect(() => {
     load()
@@ -73,6 +74,8 @@ export default function ListenSpeak() {
         </div>
         <button className="btn-pink ml-auto" onClick={load} disabled={loading}>🔄 New set</button>
       </div>
+
+      <DifficultyPicker />
 
       {!supported && (
         <div className="card border-2 border-bloom-peach">

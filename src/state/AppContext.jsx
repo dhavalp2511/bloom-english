@@ -13,6 +13,7 @@ const defaultState = {
   lastActive: '',
   badges: [],
   learnedWords: [],
+  difficulty: 'easy',
   showGujarati: true,
   stats: { wordsLearned: 0, sentencesWritten: 0, spoken: 0, read: 0 },
 }
@@ -90,6 +91,7 @@ export function AppProvider({ children }) {
       justEarned,
       clearEarned: () => setJustEarned(null),
       setName: (name) => setState((s) => ({ ...s, name })),
+      setDifficulty: (difficulty) => setState((s) => ({ ...s, difficulty })),
       toggleGujarati: () => setState((s) => ({ ...s, showGujarati: !s.showGujarati })),
       addXp: (amount) => setState((s) => ({ ...s, xp: s.xp + amount })),
       learnWord: (word) =>

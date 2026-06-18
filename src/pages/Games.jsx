@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { getWordCards, shuffle } from '../api/content'
 import { useApp } from '../state/AppContext'
 import SpeakButton from '../components/SpeakButton'
+import DifficultyPicker from '../components/DifficultyPicker'
 import { celebrate, bigCelebrate } from '../lib/celebrate'
 
 // Build multiple-choice questions: show a word, pick its correct meaning.
@@ -17,7 +18,7 @@ function buildQuestions(cards) {
 }
 
 export default function Games() {
-  const { addXp } = useApp()
+  const { addXp, difficulty } = useApp()
   const [questions, setQuestions] = useState([])
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState(null)
@@ -31,11 +32,11 @@ export default function Games() {
     setI(0)
     setScore(0)
     setPicked(null)
-    getWordCards(6).then((cards) => {
+    getWordCards(6, difficulty).then((cards) => {
       setQuestions(buildQuestions(cards))
       setLoading(false)
     })
-  }, [])
+  }, [difficulty])
 
   useEffect(() => {
     load()
@@ -90,6 +91,8 @@ export default function Games() {
         </div>
         <div className="chip bg-bloom-mint/25 ml-auto">⭐ Score {score}</div>
       </div>
+
+      <DifficultyPicker />
 
       <div className="h-2 rounded-full bg-white/70 overflow-hidden">
         <div
